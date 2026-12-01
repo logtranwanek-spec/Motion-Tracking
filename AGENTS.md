@@ -4,7 +4,7 @@
 
 Repo công khai. Trước khi sửa, đọc yêu cầu người dùng hiện tại, file này và các phần liên quan trong:
 
-- [PROJECT_REQUIREMENT.md](PROJECT_REQUIREMENT.md): nghiệp vụ, ràng buộc, acceptance criteria và sổ quyết định D-01–D-10.
+- [PROJECT_REQUIREMENT.md](PROJECT_REQUIREMENT.md): nghiệp vụ, ràng buộc, acceptance criteria và sổ quyết định D-01–D-11.
 - [ARCHITECTURE.md](ARCHITECTURE.md): thiết kế, timestamp/source mapping, storage và phân biệt POC/MVP.
 - [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md): task ID, đầu ra, phụ thuộc và tiêu chí nghiệm thu.
 - [PROGRESS.md](PROGRESS.md): hiện trạng, việc đã làm, kiểm chứng và phần còn mở.
