@@ -89,7 +89,7 @@ Luồng POC cụ thể, khôi phục Start/End và các giới hạn timestamp �
 
 Phase 2–4 là lộ trình đề xuất; thứ tự có thể đổi khi được giao riêng. SharePoint feasibility ở Phase 0 và tích hợp có thể được giao sớm hơn nếu IT chấp thuận; không phải điều kiện bắt buộc để Manual MVP local-only hoạt động.
 
-Phạm vi POC hiện tại là feasibility preview local; AI nhận diện thao tác là mục tiêu sản phẩm được chủ dự án nêu, nhưng chưa có model/runtime hoặc dữ liệu nhãn để chạy suy luận. Preview cho phép breakpoint khi video chạy, timeline phân đoạn màu, tua, đặt Start/End nháp và xuất/nhập JSON; các mốc dùng browser time, không phải frame/PTS gốc đã xác minh. Không có chức năng chỉnh sửa ảnh; video gốc không bị thay đổi hoặc gửi lên server. Khoảng cách breakpoint dưới 80 ms chỉ mô phỏng hành vi tham khảo từ 15.CIOS, chưa phải ngưỡng sai số được duyệt. Không dùng kết quả này làm Time Study chính thức hoặc coi AC-POC-02/03 đã đạt. GitHub chỉ dùng cho 5 file Markdown root; xem trạng thái thực tế trong [PROGRESS.md](PROGRESS.md).
+Phạm vi hiện tại là một bàn thử local để mở clip, gắn nhãn thao tác thủ công theo breakpoint/đoạn, review và trao đổi manifest JSON; đây hỗ trợ chuẩn bị nhãn tham khảo nhưng không phải AI inference hay nghiệm thu POC. Chưa có model/runtime hoặc dữ liệu nhãn được duyệt. Thời gian dùng browser time, không phải frame/PTS gốc đã xác minh; video gốc không bị thay đổi hoặc gửi lên server. Khoảng cách breakpoint dưới 80 ms chỉ mô phỏng hành vi tham khảo từ 15.CIOS, chưa phải ngưỡng sai số được duyệt. Không dùng kết quả này làm Time Study chính thức hoặc coi AC-POC-01 đến AC-POC-05 đã đạt. GitHub chỉ dùng cho 5 file Markdown root; xem trạng thái thực tế trong [PROGRESS.md](PROGRESS.md).
 
 ## 6. Tiêu chí nghiệm thu
 
