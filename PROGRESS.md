@@ -12,12 +12,12 @@ Liên kết: [yêu cầu](PROJECT_REQUIREMENT.md), [kiến trúc](ARCHITECTURE.m
 | Bộ tài liệu | Chỉnh PR #1 để chỉ thay đổi 5 file root; nội dung Gate 1 được chuyển vào các file này. OpenAPI chi tiết và code ở workspace local. |
 | P0-01 | Chủ dự án xác nhận duyệt Gate 1 cho POC; các quyết định nghiệp vụ khác vẫn mở. |
 | P0-02 | Contract POC ban đầu được duyệt trong Gate 1; yêu cầu mới về video user-local làm contract media cũ không còn phù hợp. Contract API local-only cần cập nhật sau khi chốt D-10. |
-| P0-03 | Đã có skeleton frontend/backend, `run.cmd`, README và test ở local; server thử nghiệm đang chạy loopback, GET `/` phục vụ preview và `/favicon.ico` trả 200. Chưa hoàn tất setup, CI lint/test hoặc kiểm chứng video. |
+| P0-03 | Workspace có frontend/backend, tài liệu chạy và code thử nghiệm local. `run.cmd` hiện chỉ mở `BROWSER_PREVIEW_LOCAL.html` bằng browser mặc định, không khởi động Python/FastAPI. Chưa xác minh trên browser người dùng hoặc hoàn tất setup/CI. |
 | D-10 / policy runtime | Chủ dự án chọn browser-native local preview làm thử nghiệm đầu vì không cần tải/cài media engine. Frontend đã bỏ POST video; raw PTS, VFR exact-frame, proxy, lưu phép đo và network evidence chưa xác minh. D-10 vẫn mở. |
-| P0-04 đến P0-08 | Browser feasibility slice local mở/phát video, breakpoint trong lúc phát, timeline màu, Start/End draft; thêm Canvas filter cho ảnh local hoặc frame browser và xuất PNG. Frame-step source, raw PTS, proxy/index và phép đo POC theo contract chưa làm; backend còn legacy upload endpoints, không expose. Chưa kiểm tra tương tác browser/video/ảnh hoặc benchmark; chưa có SQLite schema/migration hoặc P0-07. |
+| P0-04 đến P0-08 | Bàn thử browser local có playback, breakpoint khi phát, timeline, nhãn đoạn thủ công, Start/End browser-time draft, JSON import/export và autosave metadata best-effort. Chưa có AI inference, source frame-step, raw PTS, proxy/index hay phép đo POC theo contract; backend còn legacy upload endpoints, không expose. Chưa kiểm tra tương tác browser/video hoặc benchmark; chưa có SQLite schema/migration hoặc P0-07. |
 | P0-09 | Chưa xác minh với IT, chưa thử Graph; SharePoint còn có điều kiện, local-only là hướng lõi. |
 | P0-10 | Mới có nguyên tắc sync/recovery trong kiến trúc, chưa thiết kế chi tiết được nghiệm thu hoặc triển khai recovery/sync. |
-| Phase 0 POC | Browser-only local preview có playback, breakpoint/timeline và Start/End nháp theo browser time; hiện có vùng trạng thái AI nhưng không chạy inference. Source PTS, frame-step, proxy, persistence theo contract và P0-08 chưa được nghiệm thu; backend legacy upload còn tồn tại. Không dùng video xưởng; D-02/D-05 và go/no-go vẫn mở. |
+| Phase 0 POC | Bàn thử local hiện hỗ trợ xem video và gắn nhãn thủ công để người dùng thử clip; đây chưa phải nghiệm thu P0. AI inference chưa chạy; source PTS, frame-step, proxy, persistence theo contract và P0-08 chưa được nghiệm thu. Backend legacy upload còn tồn tại, không expose. Không dùng video xưởng; D-02/D-05 và go/no-go vẫn mở. |
 | Phase 1 MVP | **Chưa bắt đầu lập trình, chưa test ứng dụng, chưa pilot LAN hoặc UAT.** |
 | Phase 2–4 | AI nhận diện thao tác là mục tiêu sản phẩm, nhưng chưa có model/runtime/nhãn/dữ liệu được duyệt và chưa triển khai; SOP, tích hợp và phân tích nâng cao vẫn là lộ trình. |
 
@@ -28,6 +28,15 @@ Không dùng trạng thái hoàn tất của lần soạn tài liệu để suy 
 Sau mỗi yêu cầu đã thực hiện, thêm một mục trong cùng commit hoặc PR với thay đổi, kể cả làm một phần hoặc bị vướng. Giữ các mục cũ. Mỗi mục có ngày, yêu cầu/mã task, trạng thái, thay đổi chính, kết quả kiểm chứng và việc còn mở. Cập nhật bảng hiện trạng khi có tiến triển; lịch sử cũ không bị xóa. Khi đổi nghiệp vụ/thiết kế/kế hoạch/quy tắc agent, cập nhật mọi file liên quan theo [AGENTS.md](AGENTS.md).
 
 ## Nhật ký
+
+### 2026-12-01 — Hoàn thiện bàn thử local để nạp video và gắn nhãn thao tác thủ công
+
+- **Yêu cầu / phạm vi:** tiếp tục sản phẩm để chủ dự án có thể nạp video và thử luồng nhận diện thao tác; giữ media trên workstation, không đổi D-02/D-05/go-no-go, không giả lập inference.
+- **Trạng thái:** đã chuẩn bị bàn thử browser-only cho playback và gắn nhãn thủ công; chưa phải sản phẩm AI hoặc nghiệm thu P0-05/P0-06/P0-08.
+- **Thay đổi chính:** làm rõ giao diện là video action-labeling trial; thêm schema JSON v2 ghi rõ timestamp basis là browser `currentTime` chưa xác minh, nhãn được tạo thủ công, AI inference chưa chạy và source PTS/frame chưa xác minh. Thêm autosave metadata best-effort theo tên/kích thước/ngày sửa file, khôi phục sau khi chọn lại clip, kiểm tra dữ liệu import và giữ nút xuất JSON. Sửa `run.cmd` để chỉ yêu cầu Windows mở trang HTML bằng browser mặc định, không chạy backend/Python/Node. Cập nhật README, PROJECT_REQUIREMENT, ARCHITECTURE, IMPLEMENTATION_PLAN; không thay acceptance criteria P0 hoặc quyết định còn mở.
+- **Kiểm chứng thực tế:** xác nhận Edge và Chrome hiện có trên máy. Gọi Windows `Invoke-Item` để mở HTML bằng browser mặc định, lệnh không báo lỗi; chưa xác nhận cửa sổ/trang thực sự render hoặc thao tác được. Dùng Node `vm.Script` kiểm tra cú pháp inline JavaScript; 35 tham chiếu DOM đều tồn tại, ID không trùng, rà soát tĩnh không thấy API/external-script/network URL; kiểm tra `run.cmd` không gọi Python/Node/backend/media tool. Kiểm tra link Markdown local qua 6 file liên quan đều hợp lệ. Chưa nạp hoặc giải mã video, chưa kiểm thử autosave/import/export qua browser, chưa capture network, chưa xác minh codec/VFR/rotation/PTS; không chạy build vì entry point test là HTML standalone; chưa chạy AI inference.
+- **Việc còn mở:** người dùng cần thử bằng một clip không nhạy cảm; khả năng MP4/MOV phụ thuộc codec browser. Để chuyển thành AI thật cần taxonomy/boundary, ground truth và holdout được phép, runtime/model/dependency phê duyệt bởi IT, cùng PTS/frame mapping đã xác minh. D-10 và D-11 còn mở; D-02/D-05 và go/no-go video xưởng vẫn chờ duyệt.
+- **Phạm vi GitHub:** code, `run.cmd`, README và JSON contract chỉ ở workspace local. Nếu cập nhật PR, chỉ đưa các thay đổi của 5 Markdown root được phép; kết quả commit/push sẽ ghi sau khi xác minh.
 
 ### 2026-11-25 — Chuyển yêu cầu từ chỉnh sửa ảnh sang AI nhận diện thao tác
 
