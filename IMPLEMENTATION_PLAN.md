@@ -89,7 +89,7 @@ Trạng thái hiện tại: đã bắt đầu xây dựng local; chưa có bằn
 
 ## 5. Các giai đoạn sau MVP
 
-Tài liệu nguồn không cấp mã task cho các giai đoạn sau; FUT-* là mã đề xuất mới, chưa phải mã nguồn hoặc phạm vi được duyệt. AI nhận diện thao tác là mục tiêu chủ dự án vừa làm rõ; suy luận thật phụ thuộc D-11, runtime/model/data được IT cho phép và PTS nguồn đã xác minh. Feasibility AI có thể được giao riêng khi đủ đầu vào; tích hợp vào số liệu Time Study sau khi timestamp và review workflow sẵn sàng. Dữ liệu nhạy cảm vẫn ngoài repo.
+Tài liệu nguồn không cấp mã task cho các giai đoạn sau; FUT-* là mã đề xuất mới, chưa phải mã nguồn hoặc phạm vi được duyệt. AI nhận diện thao tác là mục tiêu chủ dự án đã làm rõ; ngày 2026-12-02 chủ dự án tiếp tục yêu cầu triển khai tính năng này. Chưa thể chạy inference vì workspace chưa có model artifact/runtime được IT duyệt, taxonomy nhãn hoặc dữ liệu/ground truth được phép; không tự tải/cài runtime, chọn model hay bịa dự đoán. FUT-AI-A/B và D-11 vẫn là dependency; tích hợp vào Time Study chỉ sau khi timestamp nguồn và review workflow sẵn sàng. Dữ liệu nhạy cảm vẫn ngoài repo.
 
 | Phase / mã đề xuất | Đầu ra | Phụ thuộc | Tiêu chí nghiệm thu dự kiến |
 | --- | --- | --- | --- |
