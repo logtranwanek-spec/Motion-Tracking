@@ -19,7 +19,7 @@ Liên kết: [yêu cầu](PROJECT_REQUIREMENT.md), [kiến trúc](ARCHITECTURE.m
 | P0-10 | Mới có nguyên tắc sync/recovery trong kiến trúc, chưa thiết kế chi tiết được nghiệm thu hoặc triển khai recovery/sync. |
 | Phase 0 POC | Bàn thử local hiện hỗ trợ xem video và gắn nhãn thủ công để người dùng thử clip; đây chưa phải nghiệm thu P0. AI inference chưa chạy; source PTS, frame-step, proxy, persistence theo contract và P0-08 chưa được nghiệm thu. Backend legacy upload còn tồn tại, không expose. Không dùng video xưởng; D-02/D-05 và go/no-go vẫn mở. |
 | Phase 1 MVP | **Chưa bắt đầu lập trình, chưa test ứng dụng, chưa pilot LAN hoặc UAT.** |
-| Phase 2–4 | AI nhận diện thao tác là mục tiêu sản phẩm, nhưng chưa có model/runtime/nhãn/dữ liệu được duyệt và chưa triển khai; SOP, tích hợp và phân tích nâng cao vẫn là lộ trình. |
+| Phase 2–4 | Chủ dự án yêu cầu thêm AI nhận diện ngày 2026-12-02; hiện chưa thể chạy inference vì workspace chưa có model/runtime, taxonomy hoặc dữ liệu được duyệt. Chưa triển khai AI; SOP, tích hợp và phân tích nâng cao vẫn là lộ trình. |
 
 Không dùng trạng thái hoàn tất của lần soạn tài liệu để suy ra POC/MVP đã hoàn tất. Ngày/SHA và kết quả kiểm tra GitHub sau push được báo trong bàn giao; nội dung nhật ký không ghi trước một kết quả push chưa xảy ra.
 
@@ -28,6 +28,15 @@ Không dùng trạng thái hoàn tất của lần soạn tài liệu để suy 
 Sau mỗi yêu cầu đã thực hiện, thêm một mục trong cùng commit hoặc PR với thay đổi, kể cả làm một phần hoặc bị vướng. Giữ các mục cũ. Mỗi mục có ngày, yêu cầu/mã task, trạng thái, thay đổi chính, kết quả kiểm chứng và việc còn mở. Cập nhật bảng hiện trạng khi có tiến triển; lịch sử cũ không bị xóa. Khi đổi nghiệp vụ/thiết kế/kế hoạch/quy tắc agent, cập nhật mọi file liên quan theo [AGENTS.md](AGENTS.md).
 
 ## Nhật ký
+
+### 2026-12-02 — Rà soát điều kiện để thêm AI nhận diện thao tác
+
+- **Yêu cầu / phạm vi:** chủ dự án yêu cầu thêm AI nhận diện thao tác trên video; xử lý media phải giữ tại workstation, không gửi lên LAN/API hoặc AI cloud.
+- **Trạng thái:** chưa thể triển khai inference; thiếu đầu vào được phép. Không tạo dự đoán giả và không cài/tải runtime hoặc model.
+- **Thay đổi chính:** kiểm tra workspace tìm model artifacts/runtime và manifests. Không thấy file `.onnx`, `.tflite`, `.pt`, `.pth`, `.task`, `.gguf`, `.safetensors`; `frontend/package.json` chỉ khai báo React/ReactDOM/TypeScript, `requirements.txt` chỉ khai báo FastAPI/Uvicorn/multipart, và không thấy package inference phổ biến ở `frontend/node_modules`. Ghi trạng thái blocker vào kế hoạch AI; giữ D-11 mở. Giao diện hiện tại đã có panel thông báo AI chưa khả dụng và hỗ trợ nhãn thủ công, nhưng chưa phải AI.
+- **Kiểm chứng thực tế:** chỉ inventory file/dependency trong workspace bằng `rg`/PowerShell; không chạy package Python, không tải/cài phần mềm, không gọi AI cloud, không đọc hoặc gửi video. Chưa chạy inference hoặc kiểm thử nhận diện.
+- **Việc còn mở:** cần model local, định dạng và runtime/dependency được IT phê duyệt; taxonomy nhãn và ranh giới thao tác được IE/chủ dự án chốt; dữ liệu train/validation/holdout được phép dùng; cùng source PTS/frame mapping đã xác minh. Sau khi có đủ đầu vào mới có thể tích hợp và đo quality/latency. D-11, D-10, D-02, D-05 và go/no-go video xưởng vẫn mở.
+- **Phạm vi GitHub:** chỉ `IMPLEMENTATION_PLAN.md` và `PROGRESS.md` được cập nhật cho yêu cầu này; code/model/video không đưa lên GitHub.
 
 ### 2026-12-01 — Hoàn thiện bàn thử local để nạp video và gắn nhãn thao tác thủ công
 
