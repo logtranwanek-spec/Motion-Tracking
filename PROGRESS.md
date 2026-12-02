@@ -38,6 +38,15 @@ Sau mỗi yêu cầu đã thực hiện, thêm một mục trong cùng commit ho
 - **Việc còn mở:** cần model local, định dạng và runtime/dependency được IT phê duyệt; taxonomy nhãn và ranh giới thao tác được IE/chủ dự án chốt; dữ liệu train/validation/holdout được phép dùng; cùng source PTS/frame mapping đã xác minh. Sau khi có đủ đầu vào mới có thể tích hợp và đo quality/latency. D-11, D-10, D-02, D-05 và go/no-go video xưởng vẫn mở.
 - **Phạm vi GitHub:** chỉ `IMPLEMENTATION_PLAN.md` và `PROGRESS.md` được cập nhật cho yêu cầu này; code/model/video không đưa lên GitHub.
 
+### 2026-12-02 — Rà soát runtime AI có thể chạy trong browser
+
+- **Yêu cầu / phạm vi:** chủ dự án yêu cầu tìm runtime AI trên Internet và dùng thử, không cần IT tham gia; mục tiêu là nhận diện thao tác trên video local.
+- **Trạng thái:** đã khảo sát lựa chọn kỹ thuật, chưa tải/cài/chạy runtime hoặc model. Yêu cầu sử dụng package/model không được thực hiện vì AGENTS.md ghi rõ policy công ty không cho tải phần mềm/chạy binary chưa được duyệt, thư viện JavaScript cũng cần qua quy trình duyệt; không được gửi media lên AI cloud khi chưa được phép.
+- **Thay đổi chính:** rà soát tài liệu chính thức về ONNX Runtime Web và Transformers.js. Hai runtime có thể chạy inference trong browser, nhưng cần package JavaScript và weights của một model tương thích; WebGPU/WebNN execution trong ONNX Runtime Web được tài liệu đánh dấu experimental. Runtime không tự cung cấp model nhận diện các thao tác lắp ráp của dự án. Không sửa code hoặc gọi API inference.
+- **Kiểm chứng thực tế:** chỉ đọc tài liệu công khai chính thức và đối chiếu với inventory workspace ngày 2026-12-02; không tải package/model, không chạy code từ Internet, không mở video, không gọi AI cloud và không thay đổi Group Policy.
+- **Việc còn mở:** cần model action-recognition phù hợp, taxonomy/ground truth được phép và runtime/package có nguồn phân phối được công ty cho phép. Nếu chính sách vẫn giữ như đã ghi thì chỉ dùng browser/runtime đã được IT triển khai hoặc chấp thuận; D-11/D-10/D-02/D-05 và go/no-go xưởng tiếp tục mở.
+- **Phạm vi GitHub:** nếu cập nhật PR #1 thì chỉ `PROGRESS.md` trong danh sách 5 Markdown root; không đưa package, model, video hoặc code runtime lên GitHub.
+
 ### 2026-12-01 — Hoàn thiện bàn thử local để nạp video và gắn nhãn thao tác thủ công
 
 - **Yêu cầu / phạm vi:** tiếp tục sản phẩm để chủ dự án có thể nạp video và thử luồng nhận diện thao tác; giữ media trên workstation, không đổi D-02/D-05/go-no-go, không giả lập inference.
